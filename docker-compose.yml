@@ -1,0 +1,47 @@
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./dashbore.db:/app/dashbore.db
+      - ./auth.db:/app/auth.db
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - BACKCLONE_URL=http://host.docker.internal:8080
+      # ── Auth (required) ────────────────────────────────────────────────────
+      # Public URL of this dashboard (used for OIDC redirect URIs)
+      - BETTER_AUTH_URL=${BETTER_AUTH_URL:-http://localhost:3000}
+      # Strong random secret — generate with: openssl rand -hex 32
+      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET is required}
+      # ── OIDC provider ──────────────────────────────────────────────────────
+      - OIDC_CLIENT_ID=${OIDC_CLIENT_ID:?OIDC_CLIENT_ID is required}
+      - OIDC_CLIENT_SECRET=${OIDC_CLIENT_SECRET:?OIDC_CLIENT_SECRET is required}
+      # e.g. https://auth.example.com/application/o/dashbore/.well-known/openid-configuration
+      - OIDC_DISCOVERY_URL=${OIDC_DISCOVERY_URL:?OIDC_DISCOVERY_URL is required}
+      # ── Tailscale (optional) ───────────────────────────────────────────────
+      - TAILSCALE_API_KEY=${TAILSCALE_API_KEY:-}
+      - TAILSCALE_TAILNET=${TAILSCALE_TAILNET:-}
+      - TAILSCALE_DEVICE_NAME=${TAILSCALE_DEVICE_NAME:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  # ── Local agent (optional — uncomment to also monitor the dashboard host) ────
+  agent:
+    build:
+      context: ./agent
+      dockerfile: Dockerfile
+    ports:
+       - "3001:3001"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/log:/host/var/log:ro
+    environment:
+      - AGENT_SECRET=change-me-strong-random-secret
+      - AGENT_PORT=3001
+    restart: unless-stopped
+    pid: host

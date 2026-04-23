@@ -1,0 +1,16 @@
+{
+  "name": "shiganshina-agent",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/agent.ts",
+    "build": "bun build src/agent.ts --outfile dist/agent.js --target bun",
+    "start": "bun run dist/agent.js"
+  },
+  "dependencies": {
+    "elysia": "^1.4.28"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

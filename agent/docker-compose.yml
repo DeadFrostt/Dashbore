@@ -1,0 +1,12 @@
+services:
+  agent:
+    build: .
+    ports:
+      - "3001:3001"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - AGENT_SECRET=change-me-strong-random-secret
+      - AGENT_PORT=3001
+    restart: unless-stopped
+    pid: host   # required for accurate /proc CPU reads
