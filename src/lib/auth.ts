@@ -3,7 +3,7 @@ import { APIError } from 'better-auth/api'
 import { genericOAuth } from 'better-auth/plugins'
 import { Database } from 'bun:sqlite'
 
-const db = new Database('./auth.db')
+const db = new Database(process.env.AUTH_DB_FILE ?? './auth.db', { create: true })
 
 // initialize auth tables for the first time
  db.exec(`

@@ -13,6 +13,8 @@ dist
 
 *.log
 
+data/
+
 .vscode
 .idea
 *.swp

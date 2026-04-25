@@ -6,11 +6,12 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      - ./dashbore.db:/app/dashbore.db
-      - ./auth.db:/app/auth.db
+      - ./data:/app/data
     environment:
       - NODE_ENV=production
       - PORT=3000
+      - DB_FILE=/app/data/dashbore.db
+      - AUTH_DB_FILE=/app/data/auth.db
       - BACKCLONE_URL=http://host.docker.internal:8080
       # ── Auth (required) ────────────────────────────────────────────────────
       # Public URL of this dashboard (used for OIDC redirect URIs)
