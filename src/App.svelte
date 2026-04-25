@@ -7,6 +7,7 @@
   import MetricBand from './components/MetricBand.svelte'
   import Grid from './components/Grid.svelte'
   import TweaksPanel from './components/TweaksPanel.svelte'
+  import HermesPage from './components/pages/HermesPage.svelte'
   import BackupsPage from './components/pages/BackupsPage.svelte'
   import NetworkPage from './components/pages/NetworkPage.svelte'
   import LogsPage from './components/pages/LogsPage.svelte'
@@ -39,22 +40,24 @@
     startPolling(currentInterval)
   }
 
-  onMount(async () => {
-    const { data } = await authClient.getSession()
-    sessionUser = data?.user ?? null
-    authLoading = false
-
-    if (sessionUser) {
-      await loadAgents()
-      startPolling($prefs.pollingInterval)
-    }
-
+  onMount(() => {
     const openLogs = () => {
       page = 'logs'
     }
     window.addEventListener('shiganshina-open-logs', openLogs)
 
-    mounted = true
+    void (async () => {
+      const { data } = await authClient.getSession()
+      sessionUser = data?.user ?? null
+      authLoading = false
+
+      if (sessionUser) {
+        await loadAgents()
+        startPolling($prefs.pollingInterval)
+      }
+
+      mounted = true
+    })()
 
     return () => {
       window.removeEventListener('shiganshina-open-logs', openLogs)
@@ -88,6 +91,8 @@
     <main class="main">
       {#if page === 'backups'}
         <BackupsPage />
+      {:else if page === 'hermes'}
+        <HermesPage />
       {:else if page === 'network'}
         <NetworkPage animations={$prefs.animations} />
       {:else if page === 'storage'}

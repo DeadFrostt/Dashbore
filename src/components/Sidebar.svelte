@@ -1,6 +1,6 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte'
-  import { Grid, Wifi, HardDrive, Folder, Bell, Archive, Settings, Plus, Trash2, Activity, Globe, Pencil, Check, X } from 'lucide-svelte'
+  import { Grid, Wifi, HardDrive, Folder, Bell, Archive, Settings, Plus, Trash2, Activity, Globe, Pencil, Check, X, Bot } from 'lucide-svelte'
   import { agents, activeAgentId, removeAgent, renameAgent, system, docker } from '../lib/store'
   import AddAgent from './AddAgent.svelte'
 
@@ -17,6 +17,7 @@
 
   const navItems = [
     { id: 'overview',   name: 'Overview',   icon: Grid },
+    { id: 'hermes',     name: 'Hermes',     icon: Bot },
     { id: 'network',    name: 'Network',    icon: Wifi },
     { id: 'storage',    name: 'Storage',    icon: HardDrive },
     { id: 'processes',  name: 'Processes',  icon: Activity },
